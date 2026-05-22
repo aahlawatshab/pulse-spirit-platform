@@ -1,0 +1,425 @@
+{
+  "project_metadata": {
+    "project_name": "stream-horizon-flow",
+    "project_category": "Service Website, Automotive, Luxury Single-Page App",
+    "description": "A Lamborghini-inspired premium auto detailing landing page for 'Jimmy Auto Detailing Jind', with a cinematic black and gold design, full interactive luxury sections, booking backend API, true mobile responsiveness, and dramatic photography.",
+    "core_purpose": "Deliver a visually cinematic, mobile-first luxury car detailing site with end-to-end digital booking.",
+    "target_audience": "Affluent car owners, luxury car enthusiasts, local clients seeking high-end auto detailing in/near Jind, Haryana",
+    "key_features": [
+      "Cinematic preloader with logo and car silhouette",
+      "Sticky transparent→glass nav with gold accents",
+      "Fullscreen hero with gold-highlighted CTA",
+      "Animated service stats and 3D hover grid",
+      "Luxury pricing packages focus",
+      "Before/after slider for results",
+      "Masonry gallery of detailed cars",
+      "Scrolling ratings/reviews showcase",
+      "Booking form with backend API",
+      "Gold-illuminated mobile dock bar",
+      "Contact block with WhatsApp/Call CTAs",
+      "Zero-radius, dramatic gold-black all-caps design"
+    ]
+  },
+  "frontend": {
+    "pages": [
+      {
+        "page_name": "Home",
+        "route": "/",
+        "show_in_nav": true,
+        "nav_order": 1,
+        "purpose": "End-to-end luxury auto detailing branding and conversion funnel in a single page. Cinematic intro, service showcase, social proof, gallery, booking, and instant contact.",
+        "description": "Landing page constructed of sharp, oversized, cinematic luxury sections. Black-gold Lamborghini-inspired palette, with all navigation, content, and interaction handled via modular 0-radius sections: (preloader, sticky glass nav, cinematic hero, animated stats strip, grid services showcase, luxury pricing, before/after interactive drag slider, masonry gallery, scrolling carousel reviews, booking form connected to backend, contact block with maps and buttons, sticky mobile dock, bold footer). All visual elements, CTAs and animated interactions emphasize premium luxury. Consistent 0-radius, bold display text, and Framer Motion smoothness throughout. Page is mobile-first and desktop-max responsive to 1920px/full HD.",
+        "sections": [
+          "PreloaderCinematic",
+          "HeaderNavbar",
+          "HeroSection",
+          "StatsCounterStrip",
+          "ServicesGrid",
+          "PackagesPricingSection",
+          "BeforeAfterSlider",
+          "GalleryMasonryGrid",
+          "ReviewsTestimonialsCarousel",
+          "BookingFormSection",
+          "ContactSection",
+          "FloatingDockMobile",
+          "FooterSection"
+        ],
+        "content_notes": "Single minimal-page layout with sequential vertical sections as components. Preloader disables scroll until loaded. HeaderNavbar sticky always visible. All nav section links and CTAs trigger smooth-scroll or floating modals. FloatingDockMobile is only visible on mobile width (\u003c900px). BookingFormSection triggers POST /api/bookings on submit; WhatsApp CTA opens wa.me prefilled message. Gallery, Before/After demo, stats, reviews scroll with Framer Motion. Hero CTAs animate to their sections. Images: use Unsplash luxury car photos (do not hardcode direct URLs).",
+        "data_needs": [
+          "POST /api/bookings"
+        ],
+        "is_protected": false
+      }
+    ],
+    "navigation": {
+      "type": "sticky",
+      "position": "top-fixed",
+      "style": "Transparent (glass on scroll), uppercase tracked links, 0-radius, gold accent border",
+      "has_logo": true,
+      "has_search": false,
+      "extra_items": [
+        "WhatsApp button",
+        "Call Now button"
+      ],
+      "links": [
+        {
+          "label": "Services",
+          "route": "#services"
+        },
+        {
+          "label": "Packages",
+          "route": "#packages"
+        },
+        {
+          "label": "Gallery",
+          "route": "#gallery"
+        },
+        {
+          "label": "Reviews",
+          "route": "#reviews"
+        },
+        {
+          "label": "Booking",
+          "route": "#booking"
+        },
+        {
+          "label": "Contact",
+          "route": "#contact"
+        }
+      ]
+    },
+    "theme": {
+      "design_dna": "Lamborghini Black Cathedral Gold: true black backgrounds, warm gold sharp accents; cinematic vehicle images; oversized all-caps tracked headings; 0-radius edges; glass overlays; gold glows on interaction; bold uppercase nav/section typography; dense spacing; luxury display at all breakpoints; no gradients except soft vertical for hero highlights; absolute focus on contrast and drama.",
+      "color_scheme": "True Black Canvas, Lamborghini Gold Accents",
+      "primary_color": "#000000",
+      "secondary_color": "#181818",
+      "accent_color": "#ffc000",
+      "font_family": "Oswald, Bebas Neue, or bold display sans-serif fallbacks.",
+      "font_type": "Display Ultra-Bold, ALL CAPS, max letter spacing.",
+      "border_radius": "0px (completely sharp)",
+      "shadow_style": "Gold glow (box-shadow) on hover and scroll; dark drop-shadows for depth",
+      "animation_style": "Cinematic reveals, Framer Motion fade/slide/particle, 3D card tilt, gold glow hover/scroll, progressive counters",
+      "interaction_style": "Framer/GSAP smooth scroll, hover glows, touch drag effects, immediate feedback."
+    },
+    "components": [
+      {
+        "component_name": "PreloaderCinematic",
+        "type": "visual",
+        "description": "Full-screen fixed overlay shown until site assets load. True black (#000) background with centered animated logo: JIMMY AUTO DETAILING uppercase text fades in from gold (#ffc000) to white with elegant Framer Motion text-reveal and letter tracking. Gold horizontal progress bar (0-radius, 6px thick) animates left-right with easing. Silhouette of a luxury car fades in beneath text; subtle gold particles move/float (CSS/Framer). Hides with fade-out and slide-up after full load. Z-index above all content.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Visually impress and mask initial load, branding luxury image.",
+        "props": []
+      },
+      {
+        "component_name": "HeaderNavbar",
+        "type": "nav",
+        "description": "Sticky full-width transparent nav fixed top, becomes glassmorphism (black translucent, 70% opacity + backdrop blur) with subtle gold outline on scroll. Left: oversized Jimmy Auto Detailing logotype (text, all uppercase, gold, letter spacing 0.3em). Center: nav links (Services, Packages, Gallery, Reviews, Booking, Contact), uppercase, bold, spaced letters, on true black (#000) canvas. Hover: gold underline with smooth Framer Motion transition. Right: primary sharp gold Call Now button, WhatsApp round gold icon button, both with hover glow. Mobile: collapsible hamburger, slides nav menu from top with glass FX. Triggers floating modals/scroll to section on click. All elements have 0-radius corners.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Globally accessible navigation and quick contact.",
+        "props": []
+      },
+      {
+        "component_name": "HeroSection",
+        "type": "hero",
+        "description": "Viewport-filling hero with cinematic vertical gradient (#000→#222), centered high-res Lamborghini or similar black SUV with dramatic spotlight. 120px+ bold gold headline: 'PREMIUM AUTO DETAILING EXPERIENCE IN JIND' (uppercase, tracking 0.25em). Subtext: 'LAMBORGHINI-INSPIRED FINISH, EVERY CAR.' 3 gold 0-radius CTAs: Book Appointment (opens booking form), Call Now (tel:), WhatsApp (wa.me link), arranged horizontally, pill padded (no border radius), tactile hover effect (lift+glow). Animated gold particles shimmer over car and headline, subtle light streaks scan horizontally for ambiance. Z-index: hero is layered under navbar and above background.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "First-impression cinematic branding, immediate action CTAs.",
+        "props": []
+      },
+      {
+        "component_name": "StatsCounterStrip",
+        "type": "stats",
+        "description": "Horizontal flex strip on dark, oversized gold-illuminated counters. Each stat (Cars Detailed, Ceramic Coatings, Happy Customers, Years) in its own 0-radius card, with gold numeric animation counting up on in-view scroll, bold 72px+ font, gold text-shadow glow. White, all-caps labels beneath numbers. Glow effect on section scroll into viewport (Framer Motion). Responsive: grid stacks 2x2 on mobile.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Showcase credibility and scale with animated luxury stats.",
+        "props": []
+      },
+      {
+        "component_name": "ServicesGrid",
+        "type": "services",
+        "description": "3x3 grid of premium service cards with parallax 3D tilt on hover. Each card: sharp black background, gold top accent bar, bold white service name (uppercase), custom luxury icon (line art, gold), hover: intense gold glow box-shadow. All spacing sharp, 0-radius, grid gap 32px. Each card animates in on scroll (spring upward), no border. High visual separation, clean grid structure. Responsive: stacks to 1 column on mobile.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Show off unique premium detailing services.",
+        "props": []
+      },
+      {
+        "component_name": "PackagesPricingSection",
+        "type": "pricing",
+        "description": "Three sharp pricing cards in a responsive 3-col flex/grid. Packages: Basic Shine (₹999), Premium Detail (₹2499), Ultimate Luxury (₹4999). Each card: true black canvas, gold price, package features list (checkmarks), bold uppercase name. Featured (middle) package outlined with thick gold border/glow, oversized gold Book CTA (click scrolls to booking). Sharp 0-radius. Hover: slight gold elevation. Responsive: stack vertical.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Comparison of premium service levels; push user to book.",
+        "props": []
+      },
+      {
+        "component_name": "BeforeAfterSlider",
+        "type": "interactive",
+        "description": "Horizontal drag slider with side-by-side high-res images: left (before, muted/faded), right (after, ultra-glossy shine). Gold grip handle (0-radius, thick), Framer-tweened smooth drag, crisp gold border around image. Animated indicator arrows (gold). Responsive: vertical stack on mobile. Modal lightbox opens on click (for closer view).",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Visually demonstrate transformation results via interaction.",
+        "props": []
+      },
+      {
+        "component_name": "GalleryMasonryGrid",
+        "type": "gallery",
+        "description": "Masonry/justified grid of Unsplash luxury vehicle images. Each thumbnail: sharp card, 0-radius, black background, on hover zooms and gold glow overlays. On click: lightbox modal (full-screen black, arrow nav, gold border around image, close button top-right). 2–5 columns responsive layout. Slight gold drop-shadow beneath images. Fast loading with lazy-image skeleton.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Display premium car detailing portfolio visually.",
+        "props": []
+      },
+      {
+        "component_name": "ReviewsTestimonialsCarousel",
+        "type": "reviews",
+        "description": "Horizontally scrolling row of review cards, each a sharp card with white text, oversized gold 4.9★ star display, customer name, and quote. Large Google rating badge gold on black left-aligned. Each card slides/fades in with slight float effect. Dots beneath for manual slide nav. Responsive: vertical stack on mobile. All-caps reviewer names, date. Gold shadow focus ring on focused card.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Establish trust via real customer reviews/statistics.",
+        "props": []
+      },
+      {
+        "component_name": "BookingFormSection",
+        "type": "form",
+        "description": "Full-width Booking Form section, black glass card with gold accents/shadow. Form fields: select (service, pre-filled from ServicesGrid), select (package, pre-filled from PackagesPricingSection), select (vehicle type), date/time picker, input (name), phone (tel), email, textarea (notes). All inputs: gold border, 0-radius. Primary Book \u0026 Confirm on WhatsApp button (gold, full-width, sharp), disables/replaces with loader during submit. Subtext: privacy policy and trust note. Error/success messages: gold text. On success: animate upward confirmation banner, auto-scroll to Reviews.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Collect customer booking info and submit to backend/WhatsApp.",
+        "props": []
+      },
+      {
+        "component_name": "ContactSection",
+        "type": "contact",
+        "description": "Horizontal 2-col layout: left—Google Maps embed placeholder in sharp bordered black card; right—contact info block: address (Jind, Haryana, bold gold), opening hours, sharp gold WhatsApp/call buttons (hover: glow), list of clickable contact methods (tel, wa.me). Typography: uppercase labels, gold icons. Responsive: stacks vertical on mobile. Header text: 'VISIT OR CONTACT US' (gold, bold, tracking).",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Allow users to visit/contact business directly from site.",
+        "props": []
+      },
+      {
+        "component_name": "FloatingDockMobile",
+        "type": "mobile",
+        "description": "Sticky mobile-only bottom dock (z-50). 4 sharp gold icon buttons: Call, WhatsApp, Book, Directions. Each circle button, no border radius, background #000, gold icon (svg), pill gold glow on press. Hidden on desktop. Animates in from bottom with Framer; click Book scrolls to BookingFormSection. 80px tall, 80vw wide, shadowed. Hides while any modal is open.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Mobile quick-access contact and conversion actions.",
+        "props": []
+      },
+      {
+        "component_name": "FooterSection",
+        "type": "footer",
+        "description": "True black, sharp-edged, full-width footer with centered Jimmy Auto Detailing logo (text, gold), nav links (uppercase, tracking), social media icons (gold, round, hover: brightness), and copyright bar at bottom (white on black, tiny gold divider line above). Layout: stacked vertical with large padding, 0 border radius; mobile stacks links/icons underneath logo.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Final site branding, utility navigation, legal info.",
+        "props": []
+      }
+    ],
+    "layout": {
+      "has_header": true,
+      "has_footer": true,
+      "has_sidebar": false,
+      "max_width": "1920px",
+      "spacing": "XL (64px vertical between sections, 32px horizontal grid gaps)",
+      "footer_links": [
+        {
+          "label": "Services",
+          "route": "#services"
+        },
+        {
+          "label": "Packages",
+          "route": "#packages"
+        },
+        {
+          "label": "Gallery",
+          "route": "#gallery"
+        },
+        {
+          "label": "Reviews",
+          "route": "#reviews"
+        },
+        {
+          "label": "Booking",
+          "route": "#booking"
+        },
+        {
+          "label": "Contact",
+          "route": "#contact"
+        }
+      ]
+    }
+  },
+  "backend": {
+    "requires_backend": true,
+    "apis": [
+      {
+        "endpoint": "/api/bookings",
+        "method": "POST",
+        "purpose": "Create a new booking for auto detailing services. Receives service selection, vehicle type, customer contact details, and requested appointment info. Triggers WhatsApp notification (implementation deferred to orchestrator).",
+        "request_body": "{\"service\": \"string\", \"package\": \"string\", \"vehicle_type\": \"string\", \"preferred_date\": \"string (YYYY-MM-DD)\", \"preferred_time\": \"string (HH:mm)\", \"customer_name\": \"string\", \"phone\": \"string\", \"email\": \"string\", \"notes\": \"string (optional)\"}",
+        "response": "{\"id\": \"int\", \"status\": \"string\", \"created_at\": \"string\", \"service\": \"string\", \"package\": \"string\", \"vehicle_type\": \"string\", \"preferred_date\": \"string\", \"preferred_time\": \"string\", \"customer_name\": \"string\", \"phone\": \"string\", \"email\": \"string\", \"notes\": \"string\"}",
+        "auth": false,
+        "used_by": [
+          "BookingFormSection"
+        ]
+      },
+      {
+        "endpoint": "/api/bookings",
+        "method": "GET",
+        "purpose": "List all bookings. (Admin usage, no exposed frontend UI on free plan but included for backend completeness.)",
+        "request_body": "N/A",
+        "response": "[{\"id\": \"int\", \"status\": \"string\", \"created_at\": \"string\", \"service\": \"string\", \"package\": \"string\", \"vehicle_type\": \"string\", \"preferred_date\": \"string\", \"preferred_time\": \"string\", \"customer_name\": \"string\", \"phone\": \"string\", \"email\": \"string\", \"notes\": \"string\"}]",
+        "auth": true,
+        "used_by": [
+          "N/A"
+        ]
+      },
+      {
+        "endpoint": "/api/bookings/:id",
+        "method": "PUT",
+        "purpose": "Update the status of a booking (accept/reject/mark complete, admin use). Not surfaced in frontend on free plan.",
+        "request_body": "{\"status\": \"string\"}",
+        "response": "{\"success\": true}",
+        "auth": true,
+        "used_by": [
+          "N/A"
+        ]
+      },
+      {
+        "endpoint": "/api/bookings/:id",
+        "method": "DELETE",
+        "purpose": "Delete a booking entry (admin use). Not surfaced in frontend on free plan.",
+        "request_body": "N/A",
+        "response": "{\"success\": true}",
+        "auth": true,
+        "used_by": [
+          "N/A"
+        ]
+      }
+    ],
+    "database": {
+      "models": [
+        {
+          "model_name": "Booking",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uint (primary_key, auto_increment)"
+            },
+            {
+              "name": "service",
+              "type": "string"
+            },
+            {
+              "name": "package",
+              "type": "string"
+            },
+            {
+              "name": "vehicle_type",
+              "type": "string"
+            },
+            {
+              "name": "preferred_date",
+              "type": "string"
+            },
+            {
+              "name": "preferred_time",
+              "type": "string"
+            },
+            {
+              "name": "customer_name",
+              "type": "string"
+            },
+            {
+              "name": "phone",
+              "type": "string"
+            },
+            {
+              "name": "email",
+              "type": "string"
+            },
+            {
+              "name": "notes",
+              "type": "string"
+            },
+            {
+              "name": "status",
+              "type": "string"
+            },
+            {
+              "name": "created_at",
+              "type": "time.Time"
+            },
+            {
+              "name": "updated_at",
+              "type": "time.Time"
+            }
+          ],
+          "relationships": [],
+          "indexes": [
+            "status_idx (status)",
+            "created_at_idx (created_at)"
+          ]
+        }
+      ]
+    },
+    "authentication": {
+      "required": false,
+      "type": "none",
+      "providers": [],
+      "protected_apis": null
+    },
+    "external_apis": [],
+    "file_storage": {
+      "required": false,
+      "types": [],
+      "max_size": "0MB"
+    }
+  },
+  "technical_specs": {
+    "frontend": {
+      "framework": "React 18+",
+      "routing": "No-app routing (single page only)",
+      "styling": "TailwindCSS v4 (custom theme), global font import, zero-radius, gold accent classes",
+      "state_management": "Local React state, hooks, Framer Motion",
+      "animation": "Framer Motion, CSS 3D/hover, golden particles FX",
+      "dependencies": [
+        "react",
+        "react-router-dom",
+        "tailwindcss@v4",
+        "framer-motion",
+        "@headlessui/react"
+      ]
+    },
+    "backend": {
+      "framework": "Go (Gin)",
+      "database": "PostgreSQL 15+",
+      "orm": "GORM",
+      "auth": "None (booking API open, admin endpoints omit UI)",
+      "dependencies": [
+        "github.com/gin-gonic/gin",
+        "gorm.io/gorm",
+        "github.com/lib/pq",
+        "internal/apperror"
+      ]
+    }
+  }
+}
